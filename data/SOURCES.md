@@ -32,14 +32,18 @@ CHGIS 第一候选重叠率至少 48%，并且第二候选不超过 36% 时可�
 | 台湾县市 | 国土测绘中心 2025 年县市界，政府资料开放授权条款第 1 版，使用有版本号的 GeoJSON 镜像。使用实际 22 县市层级，包括直辖市。 |
 | 香港十八区 | 香港特别行政区政府民政事务总署，通过 DATA.GOV.HK 发布。按原政府数据保留区号和繁体区名。 |
 | 地形与自然地理 | 全国用本地 Natural Earth Gray Earth 3.2.0 和 Natural Earth 1:10m 水系。细看时由 AWS Terrain Tiles 的 Terrarium 高程瓦片实时晕渲，OpenStreetMap 补充细水系、地表覆盖和海拔较高的山峰。重要自然与文化地点保留来源，部分遗产位置使用 UNESCO 公布的参考点。 |
-| 现代交通 | Natural Earth 提供骨干道路、备用铁路和 20 个主要港区参考点。OpenFreeMap 显示 OSM 的 G、S 编号路线，深度放大后补 X 编号道路，隐去匝道、城市支路及铁路站场线。OpenRailwayMap 按已标注线路最高速度区分 250 km/h 及以上线路，缺速度时沿用普通干线符号。枢纽站标注来自 OSM 命名站点，当前为选录。 |
+| 现代交通 | Natural Earth 提供骨干道路、备用铁路和 20 个主要港区参考点。OpenFreeMap 显示 OSM 的 G、S 编号路线，深度放大后补 X 编号道路，隐去匝道、城市支路及铁路站场线。OpenRailwayMap 按已标注线路最高速度区分 250 km/h 及以上线路，缺速度时沿用普通干线符号。主要客运站用本地选录的 43 个 OSM 枢纽坐标，可搜索和点选。 |
 | 现实边界 | Natural Earth 国界数据。国际陆界与有争议或性质未定线段分样式显示。其边界表达与可编辑的拟议省区数据相互独立。 |
 
 [CTAmap](https://doi.org/10.5281/zenodo.22179207) · [台湾县市](https://data.gov.tw/dataset/32158) · [台湾 GeoJSON 版本](https://geo.maderaojen.me/) · [香港十八区](https://data.gov.hk/en-data/dataset/hk-had-json1-hong-kong-administrative-boundaries) · [香港开放数据条款](https://data.gov.hk/en/terms-and-conditions) · [Natural Earth 使用条款](https://www.naturalearthdata.com/about/terms-of-use/)
 
 精细晕渲服务使用 AWS 开放数据集，底层 DEM 由不同机构提供，详见数据登记的来源与许可。详细路网和水系由浏览器联网直接请求，OSM 数据适用 ODbL，瓦片由 OpenFreeMap 提供。[AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) · [OpenFreeMap](https://openfreemap.org/) · [OpenStreetMap 署名与许可](https://www.openstreetmap.org/copyright) · [OpenMapTiles 图层结构](https://openmaptiles.org/schema/)
 
-航道中心线采用 Natural Earth 的已知河段和 OpenStreetMap 的有名水道，按 `data/navigation-reaches.json` 的航段和空间窗口筛选。全国和区域用概化中心线，京杭运河、长三角、珠三角的命名水道随 OSM 详图出现。普通河流、骨干水运与一般航道分样式表示。航段是制图范围近似，航行条件以最新官方航道通告为准。[全国内河航道与港口布局规划](https://xxgk.mot.gov.cn/2020/jigou/zhghs/202006/t20200630_3320034.html) · [2024 年规划建设意见](https://app.www.gov.cn/govdata/gov/202406/18/516251/article.html) · [高等级航道起讫点](https://www.sh.msa.gov.cn/u/cms/www1616632215038.pdf)
+航道中心线采用 Natural Earth 的已知河段和 OpenStreetMap 的有名水道，按 `data/navigation-reaches.json` 的航段和空间窗口筛选。全国和区域用概化中心线，京杭运河及长三角、珠三角骨干航道使用本地 OSM 命名中心线，区域尺度即可显示。其覆盖取决于源数据中的命名线段，邻接航道和桥闸仍会随在线详图更新。普通河流、骨干水运与一般航道分样式表示。航段是制图范围近似，航行条件以最新官方航道通告为准。[全国内河航道与港口布局规划](https://xxgk.mot.gov.cn/2020/jigou/zhghs/202006/t20200630_3320034.html) · [2024 年规划建设意见](https://app.www.gov.cn/govdata/gov/202406/18/516251/article.html) · [高等级航道起讫点](https://www.sh.msa.gov.cn/u/cms/www1616632215038.pdf)
+
+OSM 骨干航道和主要车站单独提供可下载的 ODbL 数据快照。更新航道时，可从 ArcGIS 的 OSM Asia Waterways 图层按 `data/navigation-reaches.json` 中省略 Natural Earth 编号的条目查询 `name`，套合航段窗口、合并同名中心线并适度简化。车站从锁定的 Railway Routes 数据包中按已选录的 `osmName` 提取 WGS84 坐标。局部缺少命名线路或车站时可逐条补校。
+
+[OSM 航道快照](./osm-canals.json) · [OSM 车站快照](./osm-rail-hubs.json) · [OSM 亚洲水道镜像](https://services-ap1.arcgis.com/iA7fZQOnjY9D67Zx/ArcGIS/rest/services/OSM_AS_Waterways/FeatureServer/0) · [Railway Routes 2026.9.1](https://www.npmjs.com/package/@railroute-ts/china/v/2026.9.1) · [© OpenStreetMap 贡献者，ODbL](https://www.openstreetmap.org/copyright)
 
 ## 专题统计
 
