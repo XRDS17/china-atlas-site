@@ -21,7 +21,9 @@ CHGIS 第一候选重叠率至少 48%，并且第二候选不超过 36% 时可�
 
 现代拆分、新设县区优先核对前身与主体旧界。含雅安、西昌、察哈尔边县及东北新设县区的沿革及链接见 `data/administrative-successions.csv`。原案保留的旧省以等积叠置至少 55%、领先次候选至少 17 个百分点为低置信度候选。无直接县表证据时，旧界叠置与已校核相邻县的归属相符才暂配；同一地级区域的多个邻县已有一致史据时，也可依连续范围暂配，且不以新推断结果继续外推。西藏与西康参照原案、地方志及旧省界独立表达。旧蒙古国 339 个单元从地图移除，旧编辑及省会关联可随方案导出。[民国历史省界](https://www.virtualshanghai.net/Data/Tables?ID=198) · [西康建省](https://www.yadsfz.org.cn/news/dsfz_0701/2022630/4281.html) · [牡丹江沿革](https://www.hljszw.org.cn/home/book/info/get_id/264330.html)
 
-此版共有 2,891 个可编辑单元，2,736 个已有归属，155 个待核或单列。西藏收录 51 个现代县级单元。东北有 165 个单元对应作者附表，另有 47 个依据 1947 年历史区划暂配。全国 61 个单元有逐条行政沿革记录。
+此版共有 2,891 个可编辑单元，2,744 个已有归属，128 个待核，另有港澳 19 个单列。西藏收录 51 个现代县级单元。东北有 165 个单元直接采用作者附表，另有 47 个依据 1947 年历史区划暂配。本次借舟山档案、川西北旧县档案和黑龙江沿革补核定海、岱山、普陀、松潘、理县、黑水、五大连池；各县原始链接保存在沿革表。
+
+1945 年选录以已有县表记录生成独立方案。只有现代单元与县表有可查对应时才着色，区域空白表示尚无已校读对应。区界差异检测使用两方案都已覆盖的相邻对，跨省共边状态变化时高亮两侧县域。历史证据按原文、沿革、空间推定、1945 年补证和待核上图，港澳单列。
 
 ## 现代区划与底图
 
@@ -48,7 +50,10 @@ OSM 骨干航道和主要车站单独提供可下载的 ODbL 数据快照。更�
 ## 专题统计
 
 - 流域采用世界银行《Major River Basins of the World》（CC BY 4.0），在其概化边界中选录 15 个主要汇水区域。使用等积投影预计算与县域的相交面积，编辑时汇总相交面积并除以省域总面积。显示的是选录流域占全域的比例，未选录水系留空。[世界银行数据及许可](https://datacatalog.worldbank.org/infrastructure-data/search/dataset/0041426/major-river-basins-of-the-world)
-- 人口密度专题用 WorldPop 2025 同年网格估计人口除以县域面积。土地覆盖专题用 OSM 的林地、草地和农田概览。缺值留空。平均海拔、完整土地利用统计、矿产能源和产业专题尚未入库。[WorldPop](https://doi.org/10.5258/SOTON/WP00845) · [OpenRailwayMap 使用条款](https://github.com/hiddewie/OpenRailwayMap-vector/blob/master/USAGE.md)
+- 两个人口专题共用 WorldPop R2025A 2025 年模型估计。网格热度按约 5 公里投影网格汇总像元人数并使用对数色阶；县域总人口按县估计人数着色。省域详情的人口密度继续使用完整覆盖的同口径人口与面积。1935 年瑷珲—腾冲线按现代位置作地图示意。[WorldPop](https://doi.org/10.5258/SOTON/WP00845) · [胡焕庸线研究](https://www.geog.com.cn/CN/abstract/article/0375-5444/46535)
+- 土地覆盖使用 ESA WorldCover 2021 v200 的 Terrascope WMS 概览，按本地图的县域范围遮罩，并使用与底图协调的分类色。较大比例尺使用 OSM 林地、草地与农田补充近景。概览用于显示类别，面积统计需另用分类栅格。© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. [ESA WorldCover](https://esa-worldcover.org/en/data-access) · [许可与制图署名](https://github.com/ESA-WorldCover/esa-worldcover-datasets)
+- 能源基地从 Global Energy Monitor 的 Global Coal Plant Tracker（KAPSARC 镜像）按站合计标为 Operating 的机组容量，选录容量达到 2,400 MW 且能唯一匹配县域的 108 个煤电站。省域按当前单位汇总站点与已收录容量。该范围仅覆盖大型煤电，空缺表示未匹配已收录的基地。[Global Energy Monitor](https://globalenergymonitor.org/projects/global-coal-plant-tracker/) · [CC BY 4.0 镜像](https://datasource.kapsarc.org/explore/dataset/global-coal-plant-tracker/)
+- 经济着色使用数据表中同为 2024 年、现价人民币计量的县区 GDP 除以县面积，目前主要覆盖北京与江苏。覆盖之外的县留空。历史人文图层选录 CHGIS 1911 年府州区位。平均海拔、分类土地面积、矿产及产业设施数据尚未入库。
 
 ## 统计参考
 
@@ -63,3 +68,6 @@ OSM 骨干航道和主要车站单独提供可下载的 ODbL 数据快照。更�
 ## 几何检查
 
 构建记录 WGS84 坐标、修复的无效面、覆盖校验、交叠、共边及无陆上邻接单元。动态边界取真共边，因此接点接触和水面相隔不构成陆上邻接。不同来源接缝及源图中少量重叠仍需逐段校核。对不满足 coverage simplification 条件的数据，按单个面保持几何有效性简化。着色和点选直接使用同一套县域几何。图层和数据版本的下载地址及校验和见 `data/source-inputs.json`。
+
+
+`geometry-review.json` 逐对记录显示几何中不小于 0.1 km² 的叠置，并列出没有陆上共享边的单元。原始网格的叠置汇总仍见 `geometry-audit.json`。跨源岸线和海域接缝继续保留在核对清单中。可唯一按同名地点及县界匹配的 35 个县城标签采用 Natural Earth 城镇点，其余使用区划内部代表点。
