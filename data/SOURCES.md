@@ -23,7 +23,7 @@ CHGIS 第一候选重叠率至少 48%，并且第二候选不超过 36% 时可�
 
 此版共有 2,891 个可编辑单元，2,744 个已有归属，128 个待核，另有港澳 19 个单列。西藏收录 51 个现代县级单元。东北有 165 个单元直接采用作者附表，另有 47 个依据 1947 年历史区划暂配。本次借舟山档案、川西北旧县档案和黑龙江沿革补核定海、岱山、普陀、松潘、理县、黑水、五大连池；各县原始链接保存在沿革表。
 
-1945 年选录以已有县表记录生成独立方案。只有现代单元与县表有可查对应时才着色，区域空白表示尚无已校读对应。区界差异检测使用两方案都已覆盖的相邻对，跨省共边状态变化时高亮两侧县域。历史证据按原文、沿革、空间推定、1945 年补证和待核上图，港澳单列。
+1945 年属县表是胡焕庸的后续修订，本项目已校读的条目在县级历史依据中附扫描页码。区界差异按相邻单元的共边比较。史料置信度使用由浅米褐到深灰绿的连续色带，依据证据等级、证据类型及可用的空间重合率形成相对强度，图中颜色不代表准确率。港澳单列。
 
 ## 现代区划与底图
 
@@ -49,11 +49,11 @@ OSM 骨干航道和主要车站单独提供可下载的 ODbL 数据快照。更�
 
 ## 专题统计
 
-- 流域采用世界银行《Major River Basins of the World》（CC BY 4.0），在其概化边界中选录 15 个主要汇水区域。使用等积投影预计算与县域的相交面积，编辑时汇总相交面积并除以省域总面积。显示的是选录流域占全域的比例，未选录水系留空。[世界银行数据及许可](https://datacatalog.worldbank.org/infrastructure-data/search/dataset/0041426/major-river-basins-of-the-world)
-- 两个人口专题共用 WorldPop R2025A 2025 年模型估计。网格热度按约 5 公里投影网格汇总像元人数并使用对数色阶；县域总人口按县估计人数着色。省域详情的人口密度继续使用完整覆盖的同口径人口与面积。1935 年瑷珲—腾冲线按现代位置作地图示意。[WorldPop](https://doi.org/10.5258/SOTON/WP00845) · [胡焕庸线研究](https://www.geog.com.cn/CN/abstract/article/0375-5444/46535)
-- 土地覆盖使用 ESA WorldCover 2021 v200 的 Terrascope WMS 概览，按本地图的县域范围遮罩，并使用与底图协调的分类色。较大比例尺使用 OSM 林地、草地与农田补充近景。概览用于显示类别，面积统计需另用分类栅格。© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. [ESA WorldCover](https://esa-worldcover.org/en/data-access) · [许可与制图署名](https://github.com/ESA-WorldCover/esa-worldcover-datasets)
-- 能源基地从 Global Energy Monitor 的 Global Coal Plant Tracker（KAPSARC 镜像）按站合计标为 Operating 的机组容量，选录容量达到 2,400 MW 且能唯一匹配县域的 108 个煤电站。省域按当前单位汇总站点与已收录容量。该范围仅覆盖大型煤电，空缺表示未匹配已收录的基地。[Global Energy Monitor](https://globalenergymonitor.org/projects/global-coal-plant-tracker/) · [CC BY 4.0 镜像](https://datasource.kapsarc.org/explore/dataset/global-coal-plant-tracker/)
-- 经济着色使用数据表中同为 2024 年、现价人民币计量的县区 GDP 除以县面积，目前主要覆盖北京与江苏。覆盖之外的县留空。历史人文图层选录 CHGIS 1911 年府州区位。平均海拔、分类土地面积、矿产及产业设施数据尚未入库。
+- 流域总览采用世界银行《Major River Basins of the World》（CC BY 4.0）的 15 个汇水区域。放大后采用 HydroATLAS v1（CC BY 4.0）第 7 级子流域，沿 `NEXT_DOWN` 合并入选出口的上游单元，以两档显示 33 个支流汇水区，出口记录见 `data/tributary-outlets.csv`。边界经过概化。县级面积统计统一按总览流域计算，避免主支流嵌套面积重复计入。[世界银行](https://datacatalog.worldbank.org/infrastructure-data/search/dataset/0041426/major-river-basins-of-the-world) · [HydroATLAS](https://doi.org/10.6084/m9.figshare.9890531.v1)
+- 人口热度采用 WorldPop R2025A 2025 年模型估计，按约 5 公里网格汇总像元人数并使用对数色阶。省域详情的人口密度使用完整覆盖的同口径人口与面积。1935 年瑷珲—腾冲线按现代位置作地图示意。[WorldPop](https://doi.org/10.5258/SOTON/WP00845) · [胡焕庸线研究](https://www.geog.com.cn/CN/abstract/article/0375-5444/46535)
+- 土地覆盖使用 ESA WorldCover 2021 v200 的 Terrascope WMS 概览，按本地图的县域范围遮罩。经重采样的 WMS 像元按最接近的原始分类色映射至低饱和调色板，概览只用于制图。较大比例尺使用 OSM 林地、草地与农田补充近景。面积统计需直接使用分类栅格。© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. [ESA WorldCover](https://esa-worldcover.org/en/data-access) · [许可与制图署名](https://github.com/ESA-WorldCover/esa-worldcover-datasets)
+- 能源矿产包含 108 个可匹配县域、在运容量至少 2,400 MW 的大型煤电站，及 USGS OFR 2005–1294 数据标为 China 的 156 个主要金属和非金属矿床点。煤电容量来自 Global Energy Monitor，按在运机组汇总。矿床是历史调查记录，现状与开采情况需另查。省域继续汇总已收录煤电站点及容量。[Global Energy Monitor](https://globalenergymonitor.org/projects/global-coal-plant-tracker/) · [煤电 CC BY 4.0 镜像](https://datasource.kapsarc.org/explore/dataset/global-coal-plant-tracker/) · [USGS 公开调查](https://pubs.usgs.gov/of/2005/1294/c/)
+- 经济水平采用《中国统计年鉴 2025》中大陆 31 个省级地区的 2024 年人均地区生产总值及全体居民人均可支配收入，单位为元。底图按现行省域着色。个别市县另有已核实的经济统计，详见详情面板。府州等历史地名继续保留在搜索索引中。[表 3-9](https://www.stats.gov.cn/sj/ndsj/2025/html/C03-09.jpg) · [表 6-18](https://www.stats.gov.cn/sj/ndsj/2025/html/C06-18.jpg)
 
 ## 统计参考
 
